@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PR Risk Radar - Demo</title>
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --ink: #1d232a;
+        --muted: #546272;
+        --brand: #0e7c86;
+        --brand-2: #f29f05;
+        --card: #ffffff;
+        --line: #d7dbe0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 90% -10%, #ffe6b0 0%, transparent 60%),
+          radial-gradient(900px 500px at -10% 10%, #d2f3f6 0%, transparent 55%),
+          var(--bg);
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(160deg, #ffffff 0%, #fbfcfd 100%);
+        box-shadow: 0 15px 40px rgba(13, 30, 48, 0.08);
+      }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.9rem, 3.5vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .badge-row {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        background: #fff;
+      }
+
+      .cta {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      .panel {
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        padding: 18px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 1.3rem;
+      }
+
+      video {
+        width: 100%;
+        border-radius: 12px;
+        background: #111;
+        border: 1px solid #222;
+      }
+
+      .caption {
+        color: var(--muted);
+        margin-top: 8px;
+        font-size: 0.9rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 10px;
+      }
+
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .tile h3 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+      }
+
+      .tile p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .steps {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .steps li {
+        margin-bottom: 8px;
+      }
+
+      .highlight {
+        margin-top: 12px;
+        background: #fff6e3;
+        border: 1px solid #ffd78b;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 0.95rem;
+      }
+
+      footer {
+        margin: 28px 0 6px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>PR Risk Radar for AI Apps</h1>
+          <p>
+            Reusable GitHub integration that scores PR risk for AI systems,
+            posts explainable results, and emits audit-ready artifacts.
+          </p>
+          <div class="badge-row">
+            <span class="badge">GitHub Action</span>
+            <span class="badge">Responsible AI</span>
+            <span class="badge">Policy-driven</span>
+            <span class="badge">Audit Trail</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/kavitaj11/pr-risk-radar-ai" target="_blank" rel="noopener">Open Repository</a>
+            <a class="btn btn-secondary" href="https://github.com/kavitaj11/pr-risk-radar-ai/releases/tag/v0.1.0" target="_blank" rel="noopener">View Release v0.1.0</a>
+          </div>
+        </div>
+        <div>
+          <div class="panel" style="margin-top: 0;">
+            <h2>One-step integration</h2>
+            <ol class="steps">
+              <li>Add the action in your PR workflow.</li>
+              <li>Use your GitHub token with least-privilege permissions.</li>
+              <li>Review score, action, and evidence in PR comments/checks.</li>
+            </ol>
+            <div class="highlight">
+              Use <strong>@v0</strong> for stable updates or <strong>@v0.1.0</strong> for immutable pinning.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Demo video</h2>
+        <video controls poster="assets/poster.png">
+          <source src="assets/pr-risk-radar-demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <p class="caption">
+          Drop your final recording at <strong>docs/demo/assets/pr-risk-radar-demo.mp4</strong>.
+          Optional poster image path: <strong>docs/demo/assets/poster.png</strong>.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>What viewers should see in this demo</h2>
+        <div class="grid">
+          <article class="tile">
+            <h3>Risk scoring in CI</h3>
+            <p>Workflow runs on PR and computes score/band/action in seconds.</p>
+          </article>
+          <article class="tile">
+            <h3>Explainable evidence</h3>
+            <p>Top triggered factors are posted to PR comment and check run.</p>
+          </article>
+          <article class="tile">
+            <h3>Audit artifact output</h3>
+            <p>Versioned JSON artifacts are generated for compliance review.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Suggested call to action</h2>
+        <ol class="steps">
+          <li>Star the repository to follow future releases.</li>
+          <li>Use the integration template in your CI workflow.</li>
+          <li>Open an issue for custom policy packs and enterprise support.</li>
+        </ol>
+      </section>
+
+      <footer>
+        PR Risk Radar for AI Apps • Built by K11 Software Solutions
+      </footer>
+    </div>
+  </body>
+</html>

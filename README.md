@@ -146,6 +146,14 @@ Start the webhook service:
 uvicorn pr_risk_radar.app:app --host 0.0.0.0 --port 9100 --reload
 ```
 
+## Demo page and video
+
+- HTML demo page: `docs/demo/index.html`
+- Video script: `docs/demo/video-script.md`
+- Video file location: `docs/demo/assets/pr-risk-radar-demo.mp4`
+
+Open the page locally in your browser and record your walkthrough while following the script.
+
 ## Reusable package layout
 
 - `pr_risk_radar/app.py`: webhook service
