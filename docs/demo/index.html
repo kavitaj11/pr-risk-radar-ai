@@ -114,6 +114,36 @@
         font-size: 1.3rem;
       }
 
+      .video-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .video-btn {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .video-btn.active {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+      }
+
+      .video-note {
+        margin: 8px 0 10px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
       video {
         width: 100%;
         border-radius: 12px;
@@ -225,12 +255,26 @@
 
       <section class="panel">
         <h2>Demo video</h2>
-        <video controls poster="assets/poster.png">
-          <source src="assets/pr-risk-radar-demo.mp4" type="video/mp4" />
+        <div class="video-toolbar" role="group" aria-label="Demo video selector">
+          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo.mp4" data-video-label="Original walkthrough">
+            Original
+          </button>
+          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo-captioned.mp4" data-video-label="Captioned walkthrough">
+            Captioned
+          </button>
+          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo-social-45s.mp4" data-video-label="45-second social cut">
+            Social Cut (45s)
+          </button>
+        </div>
+        <p id="videoNote" class="video-note">Loading best video for your device...</p>
+        <video id="demoVideo" controls poster="assets/poster.png">
+          <source id="demoVideoSource" src="assets/pr-risk-radar-demo.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
         <p class="caption">
-          Drop your final recording at <strong>docs/demo/assets/pr-risk-radar-demo.mp4</strong>.
+          Available files: <strong>pr-risk-radar-demo.mp4</strong>,
+          <strong>pr-risk-radar-demo-captioned.mp4</strong>,
+          <strong>pr-risk-radar-demo-social-45s.mp4</strong>.
           Optional poster image path: <strong>docs/demo/assets/poster.png</strong>.
         </p>
       </section>
@@ -266,5 +310,50 @@
         PR Risk Radar for AI Apps • Built by K11 Software Solutions
       </footer>
     </div>
+    <script>
+      (function () {
+        const video = document.getElementById("demoVideo");
+        const source = document.getElementById("demoVideoSource");
+        const note = document.getElementById("videoNote");
+        const buttons = Array.from(document.querySelectorAll(".video-btn"));
+
+        function setActiveButton(target) {
+          buttons.forEach((btn) => btn.classList.remove("active"));
+          target.classList.add("active");
+        }
+
+        function loadVideo(button, autoplay) {
+          const src = button.getAttribute("data-video-src");
+          const label = button.getAttribute("data-video-label");
+          if (!src || !label) {
+            return;
+          }
+
+          source.setAttribute("src", src);
+          video.load();
+          setActiveButton(button);
+          note.textContent = "Now playing: " + label;
+
+          if (autoplay) {
+            video.play().catch(() => {
+              // Autoplay may be blocked by browser policies.
+            });
+          }
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => loadVideo(button, true));
+        });
+
+        const mobile = window.matchMedia("(max-width: 860px)").matches;
+        const defaultButton = mobile
+          ? buttons.find((b) => b.getAttribute("data-video-src") === "assets/pr-risk-radar-demo-social-45s.mp4")
+          : buttons.find((b) => b.getAttribute("data-video-src") === "assets/pr-risk-radar-demo.mp4");
+
+        if (defaultButton) {
+          loadVideo(defaultButton, false);
+        }
+      })();
+    </script>
   </body>
 </html>
