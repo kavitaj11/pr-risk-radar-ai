@@ -24,26 +24,32 @@ Use this component directly as a GitHub Action in any repository:
 name: PR Risk Radar
 
 on:
-	pull_request:
-		types: [opened, synchronize, reopened]
+  pull_request:
+    types: [opened, synchronize, reopened]
 
 permissions:
-	contents: read
-	pull-requests: read
-	issues: write
-	checks: write
+  contents: read
+  pull-requests: read
+  issues: write
+  checks: write
 
 jobs:
-	risk-radar:
-		runs-on: ubuntu-latest
-		steps:
-			- uses: actions/checkout@v4
-			- id: radar
-				uses: kavitaj11/pr-risk-radar-ai@main
-				with:
-					github-token: ${{ secrets.GITHUB_TOKEN }}
-					publish-to-github: "true"
-					fail-on-block: "false"
+  risk-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: radar
+        uses: kavitaj11/pr-risk-radar-ai@v0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          publish-to-github: "true"
+          fail-on-block: "false"
+```
+
+For strict pinning, use the full release tag:
+
+```yaml
+uses: kavitaj11/pr-risk-radar-ai@v0.1.0
 ```
 
 Action outputs:

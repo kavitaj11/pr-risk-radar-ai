@@ -18,7 +18,7 @@ jobs:
 
       - name: Run PR Risk Radar
         id: radar
-        uses: kavitaj11/pr-risk-radar-ai@main
+        uses: kavitaj11/pr-risk-radar-ai@v0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           publish-to-github: "true"
