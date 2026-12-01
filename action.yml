@@ -1,8 +1,12 @@
 name: PR Risk Radar
 
-description: Score AI pull request risk and optionally publish PR comment and check run.
+description: K11 Tech Lab product to score AI pull request risk and publish explainable GitHub checks.
 
-author: Kavita Jadhav
+author: K11 Tech Lab
+
+branding:
+  icon: shield
+  color: blue
 
 inputs:
   github-token:
