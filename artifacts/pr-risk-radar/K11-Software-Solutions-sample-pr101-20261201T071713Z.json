@@ -1,0 +1,69 @@
+{
+  "schema": "pr-risk-radar-artifact/v1",
+  "timestamp_utc": "2026-12-01T07:17:13.957010+00:00",
+  "repository": "K11-Software-Solutions/sample",
+  "pr_number": 101,
+  "context_hash": "c908fa3b2fa2beae4b5757b3d850bdd896dd33b10f52bb4755c12fe94045db8c",
+  "score": 0.5465,
+  "decision": {
+    "band": "medium",
+    "action": "warning",
+    "require_human_approval": false,
+    "required_reviewers": []
+  },
+  "score_trace": {
+    "weighted_sum": 0.5465,
+    "adjustment_sum": 0.0,
+    "raw_score": 0.5465,
+    "normalized_score": 0.5465
+  },
+  "detected_factors": [
+    {
+      "name": "model_or_provider_change",
+      "confidence": 0.9,
+      "evidence_paths": [
+        "pipeline/model_router.py"
+      ],
+      "explanation": "Model or provider shifts can alter quality, safety, and latency."
+    },
+    {
+      "name": "safety_test_coverage_drop",
+      "confidence": 0.75,
+      "evidence_paths": [
+        "agents/safety_rules.py"
+      ],
+      "explanation": "Potential reduction in safety-oriented tests detected."
+    },
+    {
+      "name": "auth_or_authorization_path_change",
+      "confidence": 0.85,
+      "evidence_paths": [
+        "pipeline/auth_guard.py"
+      ],
+      "explanation": "Access-control changes carry elevated exploit risk."
+    },
+    {
+      "name": "secret_or_config_exposure_risk",
+      "confidence": 0.95,
+      "evidence_paths": [],
+      "explanation": "Potential hard-coded secret or insecure config handling detected."
+    },
+    {
+      "name": "high_impact_change_without_tests",
+      "confidence": 0.9,
+      "evidence_paths": [
+        "agents/safety_rules.py",
+        "api/webhook.py",
+        "pipeline/auth_guard.py",
+        "pipeline/critical_path.py",
+        "pipeline/model_router.py"
+      ],
+      "explanation": "Core/high-impact code changed without corresponding test updates."
+    }
+  ],
+  "run_metadata": {
+    "service": "pr-risk-radar",
+    "version": "0.1.0",
+    "timestamp_utc": "2026-12-01T07:17:13.943739+00:00"
+  }
+}
