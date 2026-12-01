@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Marketplace Submission Form - PR Risk Radar</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #13233a;
+      --muted: #4a6078;
+      --brand: #0b5cab;
+      --brand-2: #0f7f6d;
+      --border: #d7e0ea;
+      --focus: #1b7bd5;
+      --ok: #1f8f4e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 10%, #ddeafb 0, transparent 35%),
+        radial-gradient(circle at 90% 0%, #d7f0eb 0, transparent 30%),
+        var(--bg);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 2rem auto;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(18, 38, 63, 0.08);
+      overflow: hidden;
+    }
+
+    .head {
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(120deg, #f8fbff 0%, #f7fffc 100%);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.3;
+      color: #0f2d52;
+    }
+
+    .sub {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    form {
+      padding: 1rem 1.25rem 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 0.8rem;
+      align-items: start;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding-top: 0.5rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.62rem 0.75rem;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid rgba(27, 123, 213, 0.2);
+      border-color: var(--focus);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding-top: 0.3rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.62rem 0.95rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    .primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .secondary {
+      background: var(--brand-2);
+      color: #fff;
+    }
+
+    .ghost {
+      background: #ecf2f8;
+      color: #23415f;
+    }
+
+    button:hover { filter: brightness(1.03); }
+    button:active { transform: translateY(1px); }
+
+    .status {
+      font-size: 0.92rem;
+      color: var(--ok);
+      min-height: 1.2rem;
+    }
+
+    .foot {
+      border-top: 1px solid var(--border);
+      background: #fafcff;
+      padding: 0.8rem 1.25rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      label {
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <header class="head">
+        <h1>GitHub Marketplace Submission Form</h1>
+        <p class="sub">Pre-filled for PR Risk Radar for AI Apps (K11 Software Solutions).</p>
+      </header>
+
+      <form id="marketplaceForm">
+        <div class="row">
+          <label for="listingName">Listing Name</label>
+          <input id="listingName" name="listingName" value="PR Risk Radar for AI Apps" />
+        </div>
+
+        <div class="row">
+          <label for="shortDescription">Short Description</label>
+          <textarea id="shortDescription" name="shortDescription">K11 Software Solutions PR Risk Radar adds an explainable AI pull request risk gate to GitHub Actions with scoring, policy decisions, and audit-ready evidence.</textarea>
+        </div>
+
+        <div class="row">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option selected>Code review</option>
+            <option>Security</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="tags">Tags / Keywords</label>
+          <textarea id="tags" name="tags">ai, pull request, risk scoring, code review, github actions, ci cd, governance, responsible ai, release gate, quality gate, compliance, audit trail</textarea>
+        </div>
+
+        <div class="row">
+          <label for="longDescription">Long Description</label>
+          <textarea id="longDescription" name="longDescription">PR Risk Radar for AI Apps is a reusable GitHub Action from K11 Software Solutions that helps teams evaluate pull request risk before merge or release. It combines deterministic AI risk signals with weighted scoring and policy-based outcomes so engineering, QA, and security teams can enforce governance directly in CI.
+
+Key capabilities:
+1. Detects predefined AI risk patterns in pull request context.
+2. Produces a normalized risk score and decision band.
+3. Maps decisions to policy actions: pass, warning, review required, or block.
+4. Publishes clear feedback through pull request comments and check runs.
+5. Generates artifact outputs for audit, traceability, and reporting.
+
+Best for:
+1. AI platform teams
+2. QA and release engineering teams
+3. Security and Responsible AI governance programs
+4. Engineering leaders standardizing CI risk gates</textarea>
+        </div>
+
+        <div class="row">
+          <label for="publisher">Publisher</label>
+          <input id="publisher" name="publisher" value="K11 Software Solutions" />
+        </div>
+
+        <div class="row">
+          <label for="supportUrl">Support URL</label>
+          <input id="supportUrl" name="supportUrl" value="https://github.com/kavitaj11/pr-risk-radar-ai/issues" />
+        </div>
+
+        <div class="row">
+          <label for="docsUrl">Documentation URL</label>
+          <input id="docsUrl" name="docsUrl" value="https://github.com/kavitaj11/pr-risk-radar-ai#readme" />
+        </div>
+
+        <div class="row">
+          <label for="repoUrl">Repository URL</label>
+          <input id="repoUrl" name="repoUrl" value="https://github.com/kavitaj11/pr-risk-radar-ai" />
+        </div>
+
+        <div class="row">
+          <label for="tag">Release Tag</label>
+          <input id="tag" name="tag" value="v0.2.0" />
+        </div>
+
+        <div class="row">
+          <label for="releaseTitle">Release Title</label>
+          <input id="releaseTitle" name="releaseTitle" value="v0.2.0 - K11 Software Solutions PR Risk Radar Action" />
+        </div>
+
+        <div class="row">
+          <label for="privacy">Privacy Statement</label>
+          <textarea id="privacy" name="privacy">PR Risk Radar processes pull request metadata and file change context needed to calculate risk signals and policy outcomes. By default, data is handled within the GitHub Actions execution environment and repository context. The action can post comments and check run summaries when enabled. No external data collection is required for core operation. Teams should review workflow permissions and token scopes according to internal security policy.</textarea>
+        </div>
+
+        <div class="row">
+          <label for="releaseNotes">Release Notes</label>
+          <textarea id="releaseNotes" name="releaseNotes">PR Risk Radar for AI Apps is now branded as a K11 Software Solutions product and includes refreshed demo assets for clearer onboarding.
+
+Highlights:
+1. K11 Software Solutions branding applied across action metadata and project messaging.
+2. Improved demo video workflow with screenshot-based scene generation.
+3. Updated demo video variants for full, captioned, and social cuts.
+4. GitHub Action remains stable and reusable with explainable PR risk scoring and audit artifacts.
+
+Why this release matters:
+1. Stronger product identity for Marketplace and portfolio visibility.
+2. Better demo quality for adoption, launch posts, and customer walkthroughs.
+3. No breaking changes to action usage.
+
+Action usage:
+uses: kavitaj11/pr-risk-radar-ai@v0.2.0</textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" id="copyJson">Copy JSON</button>
+          <button type="button" class="secondary" id="copyMarkdown">Copy Markdown</button>
+          <button type="reset" class="ghost">Reset</button>
+        </div>
+
+        <div class="status" id="status"></div>
+      </form>
+
+      <footer class="foot">
+        Tip: open this file in a browser, adjust any field, then use copy buttons to paste into GitHub Marketplace form.
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("marketplaceForm");
+    const statusEl = document.getElementById("status");
+
+    function getData() {
+      const fd = new FormData(form);
+      return Object.fromEntries(fd.entries());
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = label + " copied to clipboard.";
+      } catch (err) {
+        statusEl.textContent = "Clipboard blocked. Copy manually from console output.";
+        console.log(text);
+      }
+    }
+
+    document.getElementById("copyJson").addEventListener("click", () => {
+      const data = getData();
+      copyText(JSON.stringify(data, null, 2), "JSON");
+    });
+
+    document.getElementById("copyMarkdown").addEventListener("click", () => {
+      const d = getData();
+      const md =
+`# Marketplace Submission\n\n` +
+`- Listing name: ${d.listingName}\n` +
+`- Short description: ${d.shortDescription}\n` +
+`- Category: ${d.category}\n` +
+`- Tags: ${d.tags}\n` +
+`- Publisher: ${d.publisher}\n` +
+`- Support URL: ${d.supportUrl}\n` +
+`- Documentation URL: ${d.docsUrl}\n` +
+`- Repository URL: ${d.repoUrl}\n` +
+`- Release tag: ${d.tag}\n` +
+`- Release title: ${d.releaseTitle}\n\n` +
+`## Long description\n${d.longDescription}\n\n` +
+`## Privacy statement\n${d.privacy}\n\n` +
+`## Release notes\n${d.releaseNotes}\n`;
+      copyText(md, "Markdown");
+    });
+  </script>
+</body>
+</html>
