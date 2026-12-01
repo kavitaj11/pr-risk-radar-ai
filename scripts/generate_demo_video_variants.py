@@ -24,11 +24,11 @@ SCENES = [
         "screen": "scene-2-readme-integration.png",
     },
     {
-        "title": "2) Risk decision output",
-        "subtitle": "Score + band + action posted to PR comment and check run",
-        "caption": "Each run produces a score, risk band, and policy action for the PR.",
+        "title": "2) Live on GitHub Marketplace",
+        "subtitle": "Discover and install PR Risk Radar directly from the Actions Marketplace",
+        "caption": "The action is live on GitHub Marketplace for faster team adoption.",
         "duration": 10,
-        "screen": "scene-3-release-page.png",
+        "screen": "scene-3-marketplace-action.png",
     },
     {
         "title": "3) Explainable evidence",

@@ -17,7 +17,7 @@ async def capture() -> None:
     targets = [
         ("scene-1-repo-home.png", "https://github.com/kavitaj11/pr-risk-radar-ai"),
         ("scene-2-readme-integration.png", "https://github.com/kavitaj11/pr-risk-radar-ai#github-integration"),
-        ("scene-3-release-page.png", "https://github.com/kavitaj11/pr-risk-radar-ai/releases/tag/v0.1.0"),
+        ("scene-3-marketplace-action.png", "https://github.com/marketplace/actions/pr-risk-radar"),
         ("scene-4-action-yml.png", "https://github.com/kavitaj11/pr-risk-radar-ai/blob/main/action.yml"),
         ("scene-5-demo-page.png", local_demo + "?video=captioned"),
         ("scene-6-integration-workflow.png", "https://github.com/kavitaj11/pr-risk-radar-ai/blob/main/.github/workflows/integration-example.yml"),
