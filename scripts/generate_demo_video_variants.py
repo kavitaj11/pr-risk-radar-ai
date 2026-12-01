@@ -63,6 +63,21 @@ SCENES = [
 SOCIAL_DURATIONS = [6, 7, 7, 7, 7, 7, 4]  # 45 seconds total
 
 
+def open_video_writer(output_path: Path, width: int, height: int) -> cv2.VideoWriter:
+    ext = output_path.suffix.lower()
+    candidates = ["mp4v"]
+    if ext == ".webm":
+        candidates = ["VP80"]
+
+    for code in candidates:
+        writer = cv2.VideoWriter(str(output_path), cv2.VideoWriter_fourcc(*code), FPS, (width, height))
+        if writer.isOpened():
+            return writer
+        writer.release()
+
+    raise SystemExit(f"Could not open video writer for {output_path} with codecs {candidates}")
+
+
 def draw_gradient(frame: np.ndarray) -> None:
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
     x = np.linspace(0, 1, W, dtype=np.float32)[None, :]
@@ -130,10 +145,11 @@ def draw_screen_card(frame: np.ndarray, image: np.ndarray) -> None:
 
 
 def render_video(output_path: Path, durations: list[int], with_captions: bool) -> None:
-    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-    writer = cv2.VideoWriter(str(output_path), fourcc, FPS, (W, H))
-    if not writer.isOpened():
-        raise SystemExit(f"Could not open video writer for {output_path}")
+    out_w, out_h = W, H
+    if output_path.suffix.lower() == ".webm":
+        out_w, out_h = 1280, 720
+
+    writer = open_video_writer(output_path, out_w, out_h)
 
     title_font = cv2.FONT_HERSHEY_DUPLEX
     body_font = cv2.FONT_HERSHEY_SIMPLEX
@@ -172,6 +188,8 @@ def render_video(output_path: Path, durations: list[int], with_captions: bool) -
                     y = H - 82 + (line_idx * 28)
                     cv2.putText(frame, line, (105, y), body_font, 0.8, (235, 240, 245), 2, cv2.LINE_AA)
 
+            if out_w != W or out_h != H:
+                frame = cv2.resize(frame, (out_w, out_h), interpolation=cv2.INTER_AREA)
             writer.write(frame)
 
     writer.release()
@@ -181,22 +199,32 @@ def main() -> None:
     out_dir = Path("docs/demo/assets")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    original = out_dir / "pr-risk-radar-demo.mp4"
-    captioned = out_dir / "pr-risk-radar-demo-captioned.mp4"
-    social = out_dir / "pr-risk-radar-demo-social-45s.mp4"
+    original_mp4 = out_dir / "pr-risk-radar-demo.mp4"
+    captioned_mp4 = out_dir / "pr-risk-radar-demo-captioned.mp4"
+    social_mp4 = out_dir / "pr-risk-radar-demo-social-45s.mp4"
+
+    original_webm = out_dir / "pr-risk-radar-demo.webm"
+    captioned_webm = out_dir / "pr-risk-radar-demo-captioned.webm"
+    social_webm = out_dir / "pr-risk-radar-demo-social-45s.webm"
 
     # Original full-length variant with real screenshots and no burned captions
-    render_video(original, [s["duration"] for s in SCENES], with_captions=False)
+    render_video(original_mp4, [s["duration"] for s in SCENES], with_captions=False)
+    render_video(original_webm, [s["duration"] for s in SCENES], with_captions=False)
 
     # Captioned full-length variant
-    render_video(captioned, [s["duration"] for s in SCENES], with_captions=True)
+    render_video(captioned_mp4, [s["duration"] for s in SCENES], with_captions=True)
+    render_video(captioned_webm, [s["duration"] for s in SCENES], with_captions=True)
 
     # Short social cut with captions
-    render_video(social, SOCIAL_DURATIONS, with_captions=True)
+    render_video(social_mp4, SOCIAL_DURATIONS, with_captions=True)
+    render_video(social_webm, SOCIAL_DURATIONS, with_captions=True)
 
-    print(str(original))
-    print(str(captioned))
-    print(str(social))
+    print(str(original_mp4))
+    print(str(captioned_mp4))
+    print(str(social_mp4))
+    print(str(original_webm))
+    print(str(captioned_webm))
+    print(str(social_webm))
 
 
 if __name__ == "__main__":

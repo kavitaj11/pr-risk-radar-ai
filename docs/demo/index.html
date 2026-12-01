@@ -256,25 +256,27 @@
       <section class="panel">
         <h2>Demo video</h2>
         <div class="video-toolbar" role="group" aria-label="Demo video selector">
-          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo.mp4" data-video-label="Original walkthrough">
+          <button class="video-btn" data-video-webm="assets/pr-risk-radar-demo.webm" data-video-mp4="assets/pr-risk-radar-demo.mp4" data-video-label="Original walkthrough">
             Original
           </button>
-          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo-captioned.mp4" data-video-label="Captioned walkthrough">
+          <button class="video-btn" data-video-webm="assets/pr-risk-radar-demo-captioned.webm" data-video-mp4="assets/pr-risk-radar-demo-captioned.mp4" data-video-label="Captioned walkthrough">
             Captioned
           </button>
-          <button class="video-btn" data-video-src="assets/pr-risk-radar-demo-social-45s.mp4" data-video-label="45-second social cut">
+          <button class="video-btn" data-video-webm="assets/pr-risk-radar-demo-social-45s.webm" data-video-mp4="assets/pr-risk-radar-demo-social-45s.mp4" data-video-label="45-second social cut">
             Social Cut (45s)
           </button>
         </div>
         <p id="videoNote" class="video-note">Loading best video for your device...</p>
         <video id="demoVideo" controls poster="assets/poster.png">
-          <source id="demoVideoSource" src="assets/pr-risk-radar-demo.mp4" type="video/mp4" />
+          <source id="demoVideoSourceWebm" src="assets/pr-risk-radar-demo.webm" type="video/webm" />
+          <source id="demoVideoSourceMp4" src="assets/pr-risk-radar-demo.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
         <p class="caption">
-          Available files: <strong>pr-risk-radar-demo.mp4</strong>,
-          <strong>pr-risk-radar-demo-captioned.mp4</strong>,
-          <strong>pr-risk-radar-demo-social-45s.mp4</strong>.
+          Available files: <strong>pr-risk-radar-demo.webm</strong>,
+          <strong>pr-risk-radar-demo-captioned.webm</strong>,
+          <strong>pr-risk-radar-demo-social-45s.webm</strong>,
+          plus MP4 fallbacks.
           Optional poster image path: <strong>docs/demo/assets/poster.png</strong>.
         </p>
       </section>
@@ -313,7 +315,8 @@
     <script>
       (function () {
         const video = document.getElementById("demoVideo");
-        const source = document.getElementById("demoVideoSource");
+        const sourceWebm = document.getElementById("demoVideoSourceWebm");
+        const sourceMp4 = document.getElementById("demoVideoSourceMp4");
         const note = document.getElementById("videoNote");
         const buttons = Array.from(document.querySelectorAll(".video-btn"));
 
@@ -323,13 +326,19 @@
         }
 
         function loadVideo(button, autoplay) {
-          const src = button.getAttribute("data-video-src");
+          const webmSrc = button.getAttribute("data-video-webm");
+          const mp4Src = button.getAttribute("data-video-mp4");
           const label = button.getAttribute("data-video-label");
-          if (!src || !label) {
+          if (!label || (!webmSrc && !mp4Src)) {
             return;
           }
 
-          source.setAttribute("src", src);
+          if (webmSrc) {
+            sourceWebm.setAttribute("src", webmSrc);
+          }
+          if (mp4Src) {
+            sourceMp4.setAttribute("src", mp4Src);
+          }
           video.load();
           setActiveButton(button);
           note.textContent = "Now playing: " + label;
@@ -346,9 +355,9 @@
         });
 
         const bySrc = {
-          original: "assets/pr-risk-radar-demo.mp4",
-          captioned: "assets/pr-risk-radar-demo-captioned.mp4",
-          social: "assets/pr-risk-radar-demo-social-45s.mp4",
+          original: "assets/pr-risk-radar-demo.webm",
+          captioned: "assets/pr-risk-radar-demo-captioned.webm",
+          social: "assets/pr-risk-radar-demo-social-45s.webm",
         };
 
         const aliases = {
@@ -371,15 +380,15 @@
         let defaultButton = null;
         if (requested && bySrc[requested]) {
           defaultButton = buttons.find(
-            (b) => b.getAttribute("data-video-src") === bySrc[requested]
+            (b) => b.getAttribute("data-video-webm") === bySrc[requested]
           );
         }
 
         const mobile = window.matchMedia("(max-width: 860px)").matches;
         if (!defaultButton) {
           defaultButton = mobile
-            ? buttons.find((b) => b.getAttribute("data-video-src") === bySrc.social)
-            : buttons.find((b) => b.getAttribute("data-video-src") === bySrc.original);
+            ? buttons.find((b) => b.getAttribute("data-video-webm") === bySrc.social)
+            : buttons.find((b) => b.getAttribute("data-video-webm") === bySrc.original);
         }
 
         if (defaultButton) {
