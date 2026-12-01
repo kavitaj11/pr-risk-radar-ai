@@ -1,6 +1,53 @@
 # PR Risk Radar for AI Apps
 
+[![Release](https://img.shields.io/github/v/release/kavitaj11/pr-risk-radar-ai)](https://github.com/kavitaj11/pr-risk-radar-ai/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/kavitaj11/pr-risk-radar-ai/ci.yml?branch=main&label=ci)](https://github.com/kavitaj11/pr-risk-radar-ai/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/kavitaj11/pr-risk-radar-ai)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 A reusable, CI-friendly component that scores pull request risk for AI systems and publishes explainable evidence.
+
+## Install in 60 seconds
+
+Copy and paste this workflow into `.github/workflows/pr-risk-radar.yml`:
+
+```yaml
+name: PR Risk Radar
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+  checks: write
+
+jobs:
+  risk-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: radar
+        uses: kavitaj11/pr-risk-radar-ai@v0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          publish-to-github: "true"
+          fail-on-block: "false"
+```
+
+For immutable pinning:
+
+```yaml
+uses: kavitaj11/pr-risk-radar-ai@v0.1.0
+```
+
+## Who this is for
+
+- Engineering leaders introducing Responsible AI controls in CI/CD.
+- AI platform teams needing reusable PR governance across repositories.
+- QA and security teams requiring explainable release-risk evidence.
 
 ## Why this project
 
@@ -51,6 +98,27 @@ For strict pinning, use the full release tag:
 ```yaml
 uses: kavitaj11/pr-risk-radar-ai@v0.1.0
 ```
+
+### Required permissions
+
+| Permission | Access | Why |
+|---|---|---|
+| `contents` | `read` | Read repository and workflow context |
+| `pull-requests` | `read` | Read PR metadata |
+| `issues` | `write` | Upsert canonical PR comment |
+| `checks` | `write` | Publish check-run status and summary |
+
+### Action inputs
+
+| Input | Required | Default | Description |
+|---|---|---|---|
+| `github-token` | Yes | - | GitHub token for API calls |
+| `publish-to-github` | No | `true` | Publish PR comment and check run |
+| `fail-on-block` | No | `false` | Fail workflow when decision is `block` |
+| `artifact-dir` | No | `artifacts/pr-risk-radar` | Artifact output directory |
+| `policy-path` | No | empty | Custom policy file path |
+| `details-url-base` | No | empty | Base URL for check-run details link |
+| `api-base` | No | `https://api.github.com` | GitHub API base URL |
 
 Action outputs:
 
