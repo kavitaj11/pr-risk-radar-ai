@@ -345,10 +345,42 @@
           button.addEventListener("click", () => loadVideo(button, true));
         });
 
+        const bySrc = {
+          original: "assets/pr-risk-radar-demo.mp4",
+          captioned: "assets/pr-risk-radar-demo-captioned.mp4",
+          social: "assets/pr-risk-radar-demo-social-45s.mp4",
+        };
+
+        const aliases = {
+          o: "original",
+          orig: "original",
+          full: "original",
+          c: "captioned",
+          cap: "captioned",
+          subtitles: "captioned",
+          s: "social",
+          short: "social",
+          reel: "social",
+          mobile: "social",
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const requestedRaw = (params.get("video") || "").toLowerCase().trim();
+        const requested = aliases[requestedRaw] || requestedRaw;
+
+        let defaultButton = null;
+        if (requested && bySrc[requested]) {
+          defaultButton = buttons.find(
+            (b) => b.getAttribute("data-video-src") === bySrc[requested]
+          );
+        }
+
         const mobile = window.matchMedia("(max-width: 860px)").matches;
-        const defaultButton = mobile
-          ? buttons.find((b) => b.getAttribute("data-video-src") === "assets/pr-risk-radar-demo-social-45s.mp4")
-          : buttons.find((b) => b.getAttribute("data-video-src") === "assets/pr-risk-radar-demo.mp4");
+        if (!defaultButton) {
+          defaultButton = mobile
+            ? buttons.find((b) => b.getAttribute("data-video-src") === bySrc.social)
+            : buttons.find((b) => b.getAttribute("data-video-src") === bySrc.original);
+        }
 
         if (defaultButton) {
           loadVideo(defaultButton, false);
