@@ -1,0 +1,33 @@
+name: PR Risk Radar Integration Example
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+  checks: write
+
+jobs:
+  pr-risk-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run PR Risk Radar
+        id: radar
+        uses: kavitaj11/pr-risk-radar-ai@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          publish-to-github: "true"
+          fail-on-block: "false"
+
+      - name: Print outputs
+        run: |
+          echo "status=${{ steps.radar.outputs.status }}"
+          echo "score=${{ steps.radar.outputs.score }}"
+          echo "action=${{ steps.radar.outputs.action }}"
+          echo "band=${{ steps.radar.outputs.band }}"
+          echo "artifact=${{ steps.radar.outputs.artifact-path }}"

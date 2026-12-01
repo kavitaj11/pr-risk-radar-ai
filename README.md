@@ -14,6 +14,45 @@ A reusable, CI-friendly component that scores pull request risk for AI systems a
 - Canonical PR comment upsert and check-run publishing.
 - Versioned JSON audit artifact emission.
 - Replay harness for demos and repeatable validation.
+- Reusable GitHub Action integration for any repository.
+
+## GitHub integration
+
+Use this component directly as a GitHub Action in any repository:
+
+```yaml
+name: PR Risk Radar
+
+on:
+	pull_request:
+		types: [opened, synchronize, reopened]
+
+permissions:
+	contents: read
+	pull-requests: read
+	issues: write
+	checks: write
+
+jobs:
+	risk-radar:
+		runs-on: ubuntu-latest
+		steps:
+			- uses: actions/checkout@v4
+			- id: radar
+				uses: kavitaj11/pr-risk-radar-ai@main
+				with:
+					github-token: ${{ secrets.GITHUB_TOKEN }}
+					publish-to-github: "true"
+					fail-on-block: "false"
+```
+
+Action outputs:
+
+- `status`
+- `score`
+- `action`
+- `band`
+- `artifact-path`
 
 ## Quickstart
 

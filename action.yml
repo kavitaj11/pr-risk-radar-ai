@@ -1,0 +1,66 @@
+name: PR Risk Radar
+
+description: Score AI pull request risk and optionally publish PR comment and check run.
+
+author: Kavita Jadhav
+
+inputs:
+  github-token:
+    description: GitHub token with pull request read, issues write, and checks write permissions.
+    required: true
+  publish-to-github:
+    description: Publish PR comment and check run.
+    required: false
+    default: "true"
+  fail-on-block:
+    description: Fail the workflow when decision action is block.
+    required: false
+    default: "false"
+  artifact-dir:
+    description: Directory for generated PR Risk Radar artifacts.
+    required: false
+    default: artifacts/pr-risk-radar
+  policy-path:
+    description: Optional override for scoring policy file.
+    required: false
+    default: ""
+  details-url-base:
+    description: Optional base URL for check run details links.
+    required: false
+    default: ""
+  api-base:
+    description: GitHub API base URL.
+    required: false
+    default: https://api.github.com
+
+outputs:
+  status:
+    description: Processing status.
+  score:
+    description: Risk score in range 0.0-1.0.
+  action:
+    description: Policy action (pass, warning, review_required, block).
+  band:
+    description: Risk band.
+  artifact-path:
+    description: Path to generated artifact JSON file.
+
+runs:
+  using: composite
+  steps:
+    - name: Install PR Risk Radar dependencies
+      shell: bash
+      run: python -m pip install -r "${{ github.action_path }}/requirements.txt"
+
+    - name: Execute PR Risk Radar
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_PUBLISH_TO_GITHUB: ${{ inputs.publish-to-github }}
+        INPUT_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
+        INPUT_ARTIFACT_DIR: ${{ inputs.artifact-dir }}
+        INPUT_POLICY_PATH: ${{ inputs.policy-path }}
+        INPUT_DETAILS_URL_BASE: ${{ inputs.details-url-base }}
+        INPUT_API_BASE: ${{ inputs.api-base }}
+      run: python "${{ github.action_path }}/pr_risk_radar/github_action_entry.py"
