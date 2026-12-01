@@ -4,6 +4,7 @@ Official K11 Software Solutions product for explainable AI pull request risk gov
 
 [![Release](https://img.shields.io/github/v/release/kavitaj11/pr-risk-radar-ai)](https://github.com/kavitaj11/pr-risk-radar-ai/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/kavitaj11/pr-risk-radar-ai/ci.yml?branch=main&label=ci)](https://github.com/kavitaj11/pr-risk-radar-ai/actions/workflows/ci.yml)
+[![Marketplace](https://img.shields.io/badge/Marketplace-PR%20Risk%20Radar-blue)](https://github.com/marketplace/actions/pr-risk-radar)
 [![License](https://img.shields.io/github/license/kavitaj11/pr-risk-radar-ai)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
