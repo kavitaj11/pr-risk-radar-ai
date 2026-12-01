@@ -1,13 +1,13 @@
 # PR Risk Radar for AI Apps
 
-Official K11 Tech Lab product for explainable AI pull request risk governance in CI/CD.
+Official K11 Software Solutions product for explainable AI pull request risk governance in CI/CD.
 
 [![Release](https://img.shields.io/github/v/release/kavitaj11/pr-risk-radar-ai)](https://github.com/kavitaj11/pr-risk-radar-ai/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/kavitaj11/pr-risk-radar-ai/ci.yml?branch=main&label=ci)](https://github.com/kavitaj11/pr-risk-radar-ai/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/kavitaj11/pr-risk-radar-ai)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
-A reusable, CI-friendly K11 Tech Lab component that scores pull request risk for AI systems and publishes explainable evidence.
+A reusable, CI-friendly K11 Software Solutions component that scores pull request risk for AI systems and publishes explainable evidence.
 
 ## Install in 60 seconds
 

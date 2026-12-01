@@ -181,8 +181,12 @@ def main() -> None:
     out_dir = Path("docs/demo/assets")
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    original = out_dir / "pr-risk-radar-demo.mp4"
     captioned = out_dir / "pr-risk-radar-demo-captioned.mp4"
     social = out_dir / "pr-risk-radar-demo-social-45s.mp4"
+
+    # Original full-length variant with real screenshots and no burned captions
+    render_video(original, [s["duration"] for s in SCENES], with_captions=False)
 
     # Captioned full-length variant
     render_video(captioned, [s["duration"] for s in SCENES], with_captions=True)
@@ -190,6 +194,7 @@ def main() -> None:
     # Short social cut with captions
     render_video(social, SOCIAL_DURATIONS, with_captions=True)
 
+    print(str(original))
     print(str(captioned))
     print(str(social))
 

@@ -1,8 +1,8 @@
 name: PR Risk Radar
 
-description: K11 Tech Lab product to score AI pull request risk and publish explainable GitHub checks.
+description: K11 Software Solutions product to score AI pull request risk and publish explainable GitHub checks.
 
-author: K11 Tech Lab
+author: K11 Software Solutions
 
 branding:
   icon: shield
