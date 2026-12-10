@@ -183,6 +183,28 @@ Ideal for:
 - `GITHUB_WEBHOOK_SECRET`: enable webhook signature verification
 - `PR_RISK_RADAR_DETAILS_URL_BASE`: optional check-run details URL base
 
+## Related K11 tools
+
+- [LLM Eval Drift Watcher](https://github.com/kavitaj11/llm-eval-drift-watcher): quality drift across releases
+- [MCP Trust Scanner](https://github.com/kavitaj11/mcp-trust-scanner): security scoring for MCP server configs
+- [Prompt Regression Studio](https://github.com/kavitaj11/prompt-regression-studio): replay prompt suites across models
+- [RAI Policy-as-Code](https://github.com/kavitaj11/rai-policy-as-code): Responsible AI merge gates
+
+See all five working together on one AI app in the [AI Assurance Demo](https://github.com/kavitaj11/ai-assurance-demo).
+
+## Support
+
+- Questions and bugs: [GitHub issues](https://github.com/kavitaj11/pr-risk-radar-ai/issues) · see [SUPPORT.md](SUPPORT.md)
+- Security reports: [SECURITY.md](SECURITY.md)
+- Commercial support and onboarding: K11 Software Solutions, [k11softwaresolutions.com](https://k11softwaresolutions.com)
+
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+Release history is in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
-Apache-2.0
+Apache-2.0. Copyright 2026 K11 Software Solutions. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
+**PR Risk Radar** is a product of [K11 Software Solutions](https://k11softwaresolutions.com).

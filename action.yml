@@ -67,4 +67,4 @@ runs:
         INPUT_POLICY_PATH: ${{ inputs.policy-path }}
         INPUT_DETAILS_URL_BASE: ${{ inputs.details-url-base }}
         INPUT_API_BASE: ${{ inputs.api-base }}
-      run: python "${{ github.action_path }}/pr_risk_radar/github_action_entry.py"
+      run: python -m pr_risk_radar.github_action_entry
