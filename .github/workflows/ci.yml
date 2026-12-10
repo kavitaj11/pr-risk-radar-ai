@@ -19,3 +19,24 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run tests
         run: python -m pytest tests/ -q --asyncio-mode=auto
+
+  action-smoke-test:
+    # Runs the Action's entry point the way action.yml does, from outside the repository,
+    # so start-up and default-policy problems fail here instead of in users' workflows.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: radar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r radar/requirements.txt
+      - name: Run the Action entry point from another directory
+        run: |
+          mkdir consumer && cd consumer
+          PYTHONPATH="$GITHUB_WORKSPACE/radar" \
+          GITHUB_EVENT_PATH="$GITHUB_WORKSPACE/radar/docs/fixtures/high-risk-payload.json" \
+          INPUT_PUBLISH_TO_GITHUB=false INPUT_FAIL_ON_BLOCK=false \
+            python -m pr_risk_radar.github_action_entry > result.json
+          python -c "import json; d=json.load(open('result.json')); print(d['status'], d['decision']); assert d['status'] == 'processed'"

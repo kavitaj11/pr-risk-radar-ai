@@ -6,7 +6,9 @@ from typing import Any
 
 import yaml
 
-_DEFAULT_POLICY_PATH = Path("docs/v1-scoring-policy.yaml")
+# Resolved from the package location, not the working directory, so the default policy is found
+# when the Action runs inside another repository.
+_DEFAULT_POLICY_PATH = Path(__file__).resolve().parents[1] / "docs" / "v1-scoring-policy.yaml"
 
 
 def policy_path() -> Path:

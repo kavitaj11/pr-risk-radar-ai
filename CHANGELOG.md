@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-10
+
+- Fix: the Action could not find its default scoring policy when run in another repository
+  (`policy file not found: docs/v1-scoring-policy.yaml`). The default is now resolved from the Action's
+  own folder.
+- CI runs the Action's entry point from outside the repository on every push.
+
 ## [0.2.1] - 2026-12-10
 
 - Fix: the Action failed on start with `ImportError: attempted relative import with no known parent
