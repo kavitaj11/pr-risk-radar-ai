@@ -23,7 +23,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: write
   checks: write
 
@@ -79,7 +79,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: write
   checks: write
 
@@ -107,8 +107,8 @@ uses: kavitaj11/pr-risk-radar-ai@v0.1.0
 | Permission | Access | Why |
 |---|---|---|
 | `contents` | `read` | Read repository and workflow context |
-| `pull-requests` | `read` | Read PR metadata |
-| `issues` | `write` | Upsert canonical PR comment |
+| `pull-requests` | `write` | Read PR metadata and post the risk comment on the pull request |
+| `issues` | `write` | Upsert the canonical comment (PR comments use the issues API) |
 | `checks` | `write` | Publish check-run status and summary |
 
 ### Action inputs

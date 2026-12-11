@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- Docs: the Action needs `pull-requests: write` to post its comment on a pull request. With only
+  `read` the comment and check run were skipped with a 403 error.
+
 ## [0.2.2] - 2026-12-10
 
 - Fix: the Action could not find its default scoring policy when run in another repository
