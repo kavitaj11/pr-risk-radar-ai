@@ -14,7 +14,7 @@ PR Risk Radar is a K11 Software Solutions product. We take security reports seri
 Please **do not open a public issue** for security problems.
 
 Report privately through GitHub: **Security → Report a vulnerability** on
-[pr-risk-radar-ai](https://github.com/kavitaj11/pr-risk-radar-ai/security/advisories/new), or email **k11softwaresolutions@gmail.com** with "SECURITY: PR Risk Radar" in the subject.
+[pr-risk-radar-ai](https://github.com/K11-Software-Solutions/pr-risk-radar-ai/security/advisories/new), or email **k11softwaresolutions@gmail.com** with "SECURITY: PR Risk Radar" in the subject.
 
 Include the version or tag, what you found, how to reproduce it, and the impact you expect.
 

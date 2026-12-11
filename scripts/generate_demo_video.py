@@ -11,7 +11,7 @@ FPS = 30
 
 scenes = [
     ("PR Risk Radar for AI Apps", "Reusable GitHub integration for responsible AI pull request governance", 8),
-    ("1) Install in 60 seconds", "Add uses: kavitaj11/pr-risk-radar-ai@v0 in your PR workflow", 10),
+    ("1) Install in 60 seconds", "Add uses: K11-Software-Solutions/pr-risk-radar-ai@v0 in your PR workflow", 10),
     ("2) Risk decision output", "Score + band + action posted to PR comment and check run", 10),
     ("3) Explainable evidence", "Top triggered risk factors and score trace are rendered automatically", 10),
     ("4) Audit artifact", "Versioned JSON artifacts support compliance and release reviews", 10),
@@ -57,7 +57,7 @@ for idx, (title, subtitle, seconds) in enumerate(scenes, start=1):
         cv2.putText(frame, title, (160, 390), font, 1.5, (20, 35, 55), 3, cv2.LINE_AA)
         cv2.putText(frame, subtitle, (160, 470), small_font, 1.05, (55, 75, 95), 2, cv2.LINE_AA)
 
-        cv2.putText(frame, "kavitaj11/pr-risk-radar-ai", (160, H - 110), small_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
+        cv2.putText(frame, "K11-Software-Solutions/pr-risk-radar-ai", (160, H - 110), small_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
         cv2.putText(frame, "Responsible AI CI/CD integration", (W - 720, H - 110), small_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
 
         writer.write(frame)

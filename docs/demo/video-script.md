@@ -11,7 +11,7 @@ Show how PR Risk Radar works as a reusable GitHub integration and why teams shou
 - Voice: "This is PR Risk Radar, a reusable GitHub Action for Responsible AI pull-request governance."
 
 2. 0:15-0:40
-- Show workflow file with `uses: kavitaj11/pr-risk-radar-ai@v0`.
+- Show workflow file with `uses: K11-Software-Solutions/pr-risk-radar-ai@v0`.
 - Voice: "Integration is one step. We pin to a stable major tag for safe adoption."
 
 3. 0:40-1:05

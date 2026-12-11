@@ -16,13 +16,13 @@ async def capture() -> None:
     local_artifact = (repo_root / "docs" / "demo" / "assets" / "sample-audit-artifact.json").resolve().as_uri()
 
     targets = [
-        ("scene-1-repo-home.png", "https://github.com/kavitaj11/pr-risk-radar-ai"),
-        ("scene-2-readme-integration.png", "https://github.com/kavitaj11/pr-risk-radar-ai#github-integration"),
+        ("scene-1-repo-home.png", "https://github.com/K11-Software-Solutions/pr-risk-radar-ai"),
+        ("scene-2-readme-integration.png", "https://github.com/K11-Software-Solutions/pr-risk-radar-ai#github-integration"),
         ("scene-3-marketplace-action.png", "https://github.com/marketplace/actions/pr-risk-radar"),
-        ("scene-4-action-yml.png", "https://github.com/kavitaj11/pr-risk-radar-ai/blob/main/action.yml"),
+        ("scene-4-action-yml.png", "https://github.com/K11-Software-Solutions/pr-risk-radar-ai/blob/main/action.yml"),
         ("scene-5-audit-artifact.png", local_artifact),
-        ("scene-6-integration-workflow.png", "https://github.com/kavitaj11/pr-risk-radar-ai/blob/main/.github/workflows/integration-example.yml"),
-        ("scene-7-readme-top.png", "https://github.com/kavitaj11/pr-risk-radar-ai#pr-risk-radar-for-ai-apps"),
+        ("scene-6-integration-workflow.png", "https://github.com/K11-Software-Solutions/pr-risk-radar-ai/blob/main/.github/workflows/integration-example.yml"),
+        ("scene-7-readme-top.png", "https://github.com/K11-Software-Solutions/pr-risk-radar-ai#pr-risk-radar-for-ai-apps"),
     ]
 
     async with async_playwright() as p:

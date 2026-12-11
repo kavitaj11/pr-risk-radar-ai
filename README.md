@@ -2,10 +2,10 @@
 
 Official K11 Software Solutions product for explainable AI pull request risk governance in CI/CD.
 
-[![Release](https://img.shields.io/github/v/release/kavitaj11/pr-risk-radar-ai)](https://github.com/kavitaj11/pr-risk-radar-ai/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/kavitaj11/pr-risk-radar-ai/ci.yml?branch=main&label=ci)](https://github.com/kavitaj11/pr-risk-radar-ai/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/K11-Software-Solutions/pr-risk-radar-ai)](https://github.com/K11-Software-Solutions/pr-risk-radar-ai/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/K11-Software-Solutions/pr-risk-radar-ai/ci.yml?branch=main&label=ci)](https://github.com/K11-Software-Solutions/pr-risk-radar-ai/actions/workflows/ci.yml)
 [![Marketplace](https://img.shields.io/badge/Marketplace-PR%20Risk%20Radar-blue)](https://github.com/marketplace/actions/pr-risk-radar)
-[![License](https://img.shields.io/github/license/kavitaj11/pr-risk-radar-ai)](LICENSE)
+[![License](https://img.shields.io/github/license/K11-Software-Solutions/pr-risk-radar-ai)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 A reusable, CI-friendly K11 Software Solutions component that scores pull request risk for AI systems and publishes explainable evidence.
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: radar
-        uses: kavitaj11/pr-risk-radar-ai@v0
+        uses: K11-Software-Solutions/pr-risk-radar-ai@v0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           publish-to-github: "true"
@@ -43,7 +43,7 @@ jobs:
 For immutable pinning:
 
 ```yaml
-uses: kavitaj11/pr-risk-radar-ai@v0.1.0
+uses: K11-Software-Solutions/pr-risk-radar-ai@v0.1.0
 ```
 
 ## Who this is for
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: radar
-        uses: kavitaj11/pr-risk-radar-ai@v0
+        uses: K11-Software-Solutions/pr-risk-radar-ai@v0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           publish-to-github: "true"
@@ -99,7 +99,7 @@ jobs:
 For strict pinning, use the full release tag:
 
 ```yaml
-uses: kavitaj11/pr-risk-radar-ai@v0.1.0
+uses: K11-Software-Solutions/pr-risk-radar-ai@v0.1.0
 ```
 
 ### Required permissions
@@ -185,16 +185,16 @@ Ideal for:
 
 ## Related K11 tools
 
-- [LLM Eval Drift Watcher](https://github.com/kavitaj11/llm-eval-drift-watcher): quality drift across releases
-- [MCP Trust Scanner](https://github.com/kavitaj11/mcp-trust-scanner): security scoring for MCP server configs
-- [Prompt Regression Studio](https://github.com/kavitaj11/prompt-regression-studio): replay prompt suites across models
-- [RAI Policy-as-Code](https://github.com/kavitaj11/rai-policy-as-code): Responsible AI merge gates
+- [LLM Eval Drift Watcher](https://github.com/K11-Software-Solutions/llm-eval-drift-watcher): quality drift across releases
+- [MCP Trust Scanner](https://github.com/K11-Software-Solutions/mcp-trust-scanner): security scoring for MCP server configs
+- [Prompt Regression Studio](https://github.com/K11-Software-Solutions/prompt-regression-studio): replay prompt suites across models
+- [RAI Policy-as-Code](https://github.com/K11-Software-Solutions/rai-policy-as-code): Responsible AI merge gates
 
-See all five working together on one AI app in the [AI Assurance Demo](https://github.com/kavitaj11/ai-assurance-demo).
+See all five working together on one AI app in the [AI Assurance Demo](https://github.com/K11-Software-Solutions/ai-assurance-demo).
 
 ## Support
 
-- Questions and bugs: [GitHub issues](https://github.com/kavitaj11/pr-risk-radar-ai/issues) · see [SUPPORT.md](SUPPORT.md)
+- Questions and bugs: [GitHub issues](https://github.com/K11-Software-Solutions/pr-risk-radar-ai/issues) · see [SUPPORT.md](SUPPORT.md)
 - Security reports: [SECURITY.md](SECURITY.md)
 - Commercial support and onboarding: K11 Software Solutions, [k11softwaresolutions.com](https://k11softwaresolutions.com)
 

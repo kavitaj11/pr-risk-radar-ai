@@ -18,7 +18,7 @@ SCENES = [
     },
     {
         "title": "2) Install in 60 seconds",
-        "subtitle": "Add uses: kavitaj11/pr-risk-radar-ai@v0 in your PR workflow",
+        "subtitle": "Add uses: K11-Software-Solutions/pr-risk-radar-ai@v0 in your PR workflow",
         "caption": "Integration is one step, pinned to a stable version tag for safe adoption.",
         "duration": 10,
         "screen": "scene-2-readme-integration.png",
@@ -177,7 +177,7 @@ def render_video(output_path: Path, durations: list[int], with_captions: bool) -
             cv2.putText(frame, scene["title"], (160, 200), title_font, 1.2, (235, 240, 245), 3, cv2.LINE_AA)
             cv2.putText(frame, scene["subtitle"], (160, 238), body_font, 0.9, (220, 228, 235), 2, cv2.LINE_AA)
 
-            cv2.putText(frame, "kavitaj11/pr-risk-radar-ai", (160, H - 130), body_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
+            cv2.putText(frame, "K11-Software-Solutions/pr-risk-radar-ai", (160, H - 130), body_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
             cv2.putText(frame, "Responsible AI CI/CD integration", (W - 720, H - 130), body_font, 0.9, (65, 85, 105), 2, cv2.LINE_AA)
 
             if with_captions:
